@@ -1,8 +1,9 @@
 import { useSyncExternalStore } from "react";
+import { STORAGE_PREFIX } from "@/appMode";
 import { parseScenarioFile, type Scenario } from "./scenarioSchema";
 
 // Загруженный (или сохранённый методологом) сценарий. Встроенный сценарий здесь не хранится.
-const STORAGE_KEY = "praktikum.customScenario";
+const STORAGE_KEY = `${STORAGE_PREFIX}praktikum.customScenario`;
 
 let loaded = false;
 let custom: Scenario | null = null;

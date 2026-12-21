@@ -18,5 +18,9 @@ jobs:
         run: bun run lint
       - name: Test
         run: bun run test
-      - name: Build
+      - name: Build web preview
         run: bun run build
+      - name: Build offline instructor
+        run: bun run build:instructor
+      - name: Build offline methodologist
+        run: bun run build:methodologist

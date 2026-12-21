@@ -1,6 +1,7 @@
 // Сборка автономных офлайн-версий (не сборка TanStack Start):
-//   vite build -c vite.offline.config.ts --mode instructor      → dist/instructor/index.html
-//   vite build -c vite.offline.config.ts --mode methodologist   → dist/methodologist/index.html
+//   vite build -c vite.offline.config.ts --mode instructor      → offline/instructor/index.html
+//   vite build -c vite.offline.config.ts --mode methodologist   → offline/methodologist/index.html
+// Папка offline/ лежит вне dist/, поэтому сборка Start её не затирает.
 // Только клиентский код; весь JS и CSS встраивается в один HTML-файл.
 import path from "node:path";
 import tailwindcss from "@tailwindcss/vite";
@@ -21,7 +22,7 @@ export default defineConfig(({ mode }) => {
     plugins: [react(), tailwindcss(), viteSingleFile()],
     resolve: { alias: { "@": path.resolve(__dirname, "src") } },
     build: {
-      outDir: path.resolve(__dirname, "dist", mode),
+      outDir: path.resolve(__dirname, "offline", mode),
       emptyOutDir: true,
     },
   };

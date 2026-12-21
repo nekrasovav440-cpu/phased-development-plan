@@ -1,8 +1,9 @@
 import { useSyncExternalStore } from "react";
+import { STORAGE_PREFIX } from "@/appMode";
 import { reportSchema, type Report } from "@/features/files/reportSchema";
 
 // Открытый сейчас отчёт (в памяти) и последние реальные попытки (localStorage).
-const STORAGE_KEY = "praktikum.attempts";
+const STORAGE_KEY = `${STORAGE_PREFIX}praktikum.attempts`;
 const MAX_ATTEMPTS = 10;
 const EMPTY: Report[] = [];
 

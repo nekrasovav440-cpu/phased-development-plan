@@ -37,7 +37,12 @@ export const reportSchema = z.object({
     version: z.number(),
   }),
   playedSec: z.number().min(0),
-  rules: z.object({ rules: rulesSchema, scoring: scoringSchema }),
+  rules: z.object({
+    rules: rulesSchema,
+    scoring: scoringSchema,
+    // Контрольная сумма сценария; в отчётах, сохранённых до её появления, поля нет.
+    checksum: z.string().optional(),
+  }),
   groupSeries: z.array(z.number()),
   journal: z.array(journalEntrySchema),
   score: scoreBreakdownSchema,

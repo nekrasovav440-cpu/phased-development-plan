@@ -2,11 +2,20 @@ import type { ReactNode } from "react";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 
-export function Field({ label, children }: { label: string; children: ReactNode }) {
+export function Field({
+  label,
+  hint,
+  children,
+}: {
+  label: string;
+  hint?: string;
+  children: ReactNode;
+}) {
   return (
     <Label className="grid gap-1.5 text-sm font-normal">
       <span className="text-muted-foreground">{label}</span>
       {children}
+      {hint && <span className="text-xs text-muted-foreground">{hint}</span>}
     </Label>
   );
 }

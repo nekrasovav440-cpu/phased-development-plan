@@ -2,6 +2,7 @@ import { useState, type ReactNode } from "react";
 import { LevelBar } from "@/features/attention-game/screen/LevelBar";
 import { formatClock } from "@/features/attention-game/screen/formatClock";
 import type { Report } from "@/features/files/reportSchema";
+import { shortChecksum } from "@/features/files/scenarioChecksum";
 import { GroupChart } from "./GroupChart";
 import { ScoreBreakdownTable } from "./ScoreBreakdownTable";
 
@@ -16,6 +17,8 @@ export function ReportView({ report, actions }: { report: Report; actions?: Reac
         <div className="min-w-0">
           <p className="text-sm text-muted-foreground">
             Сценарий «{report.scenario.title}», версия правил v{report.scenario.version}
+            {report.rules.checksum &&
+              ` · контрольная сумма ${shortChecksum(report.rules.checksum)}`}
           </p>
           <h1 className="mt-1 text-2xl font-semibold">{report.scenario.topic}</h1>
           <p className="mt-1 text-sm text-muted-foreground">

@@ -1,6 +1,7 @@
 import { Link, useNavigate } from "@tanstack/react-router";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
+import { scenarioChecksum, shortChecksum } from "@/features/files/scenarioChecksum";
 import type { Scenario } from "@/features/files/scenarioSchema";
 import { useCustomScenario } from "@/features/files/scenarioStore";
 import { buildReport } from "@/features/reports/buildReport";
@@ -86,7 +87,9 @@ export function GamePage() {
         </div>
         <div>
           <dt className="text-sm text-muted-foreground">Версия правил</dt>
-          <dd className="font-medium">v{selected.version}</dd>
+          <dd className="font-medium">
+            v{selected.version} · контрольная сумма {shortChecksum(scenarioChecksum(selected))}
+          </dd>
         </div>
       </dl>
 

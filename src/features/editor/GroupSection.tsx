@@ -4,6 +4,8 @@ import type { Scenario } from "@/features/files/scenarioSchema";
 import { MAX_PARTICIPANTS, MIN_PARTICIPANTS, resizeGroup, updateParticipant } from "./draftOps";
 import { Field, NumberField } from "./Field";
 
+const CHAT_TRAIT_HINT = "Влияет на поведение в чате, не на шкалы";
+
 export function GroupSection({
   draft,
   onChange,
@@ -49,7 +51,7 @@ export function GroupSection({
               onChange(updateParticipant(draft, index, { answerDelaySec }))
             }
           />
-          <Field label="Проявляет инициативу">
+          <Field label="Проявляет инициативу" hint={CHAT_TRAIT_HINT}>
             <Switch
               checked={participant.initiative}
               onCheckedChange={(initiative) =>
@@ -57,7 +59,7 @@ export function GroupSection({
               }
             />
           </Field>
-          <Field label="Предпочитает чат">
+          <Field label="Предпочитает чат" hint={CHAT_TRAIT_HINT}>
             <Switch
               checked={participant.prefersChat}
               onCheckedChange={(prefersChat) =>
