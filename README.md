@@ -1,29 +1,34 @@
-# Welcome to your Lovable project
+# Практикум инструктора
 
-This project was built with [Lovable](https://lovable.dev).
+Офлайн-тренажёр для будущих онлайн-инструкторов. Работает целиком в браузере: без сервера,
+облака и сетевых запросов; данные передаются файлами.
 
-## Build with Lovable
-
-Open your project in the [Lovable editor](https://lovable.dev) and keep building.
-
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: connect the project to GitHub and every change made in Lovable is committed straight to your repository.
-- **Full ownership**: this code is yours. Push to your repository and your changes sync back into Lovable, ready for your next prompt.
-
-## Development
-
-Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
+## Запуск
 
 ```sh
-git clone <this-repository-url>
-cd <repository-name>
-npm i
-npm run dev
+bun install
+bun run dev        # версия методолога, http://localhost:8080
 ```
 
-## Built with
+Проверки: `bun run typecheck`, `bun run lint`, `bun run test`.
 
-- TanStack Start
-- TypeScript
-- React
-- Tailwind CSS
+## Офлайн-версии
+
+```sh
+bun run build:instructor      # dist/instructor/index.html
+bun run build:methodologist   # dist/methodologist/index.html
+bun run build                 # веб-версия для предпросмотра + обе офлайн-версии
+```
+
+Каждая офлайн-версия — один автономный HTML-файл, открывается двойным кликом (`file://`).
+Их собирает отдельная клиентская конфигурация `vite.offline.config.ts` с точкой входа
+`src/offline/`; версия задаётся режимом сборки (`--mode`), код редактора в сборку инструктора
+не попадает. `bun run build:web` очищает `dist/`, поэтому офлайн-версии собирайте после него.
+
+## Где что менять
+
+- Сценарий (участники, реплики, события, числа правил и веса):
+  `src/features/attention-game/scenario/builtin.ts` или админ-панель в версии методолога.
+- Формула итогового балла: `computeScore` в `src/features/attention-game/rules/score.ts`.
+- Правила изменения шкал: `src/features/attention-game/rules/scales.ts`.
+- Формат файлов сценария и отчёта: `src/features/files/`.

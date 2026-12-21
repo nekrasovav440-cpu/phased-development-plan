@@ -5,12 +5,16 @@
   "type": "module",
   "scripts": {
     "dev": "vite dev",
-    "build": "vite build",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint .",
+    "test": "vitest run",
+    "build:instructor": "vite build -c vite.offline.config.ts --mode instructor",
+    "build:methodologist": "vite build -c vite.offline.config.ts --mode methodologist",
+    "build": "vite build && vite build -c vite.offline.config.ts --mode instructor && vite build -c vite.offline.config.ts --mode methodologist",
+    "build:web": "vite build",
     "build:dev": "vite build --mode development",
     "preview": "vite preview",
-    "lint": "eslint .",
     "format": "prettier --write .",
-    "test": "vitest run",
     "test:watch": "vitest"
   },
   "overrides": {
@@ -93,6 +97,7 @@
     "typescript": "^5.8.3",
     "typescript-eslint": "^8.73.0",
     "vite": "8.1.7",
+    "vite-plugin-singlefile": "^2.3.4",
     "vitest": "^4.1.12"
   }
 }
