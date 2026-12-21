@@ -26,39 +26,19 @@ export function HomePage() {
         )}
       </header>
 
-      <div className="mt-10 grid gap-5 md:grid-cols-3">
+      <div className="mt-10">
         <SkillCard
           title="Внимание группы"
           description="Проведение занятия с виртуальными участниками: удерживайте внимание каждого, пока объясняете тему."
           action={
-            <Button asChild>
+            <Button size="lg" asChild>
               <Link to="/game">Начать тренировку</Link>
-            </Button>
-          }
-        />
-        <SkillCard
-          title="Самопрезентация в кадре"
-          description="Подача инструктора перед онлайн-группой: как вы выглядите и звучите в эфире."
-          inDevelopment
-          action={
-            <Button variant="outline" asChild>
-              <Link to="/mockup/presentation">Посмотреть макет</Link>
-            </Button>
-          }
-        />
-        <SkillCard
-          title="Трудные кандидаты"
-          description="Работа со сложными ситуациями в эфире и чате: возражения, недовольство, споры."
-          inDevelopment
-          action={
-            <Button variant="outline" asChild>
-              <Link to="/mockup/candidates">Посмотреть макет</Link>
             </Button>
           }
         />
       </div>
 
-      <div className="mt-8 grid gap-5 md:grid-cols-2">
+      <div className="mt-5 grid gap-5 md:grid-cols-2">
         <ReportsBlock />
         <ScenarioBlock />
       </div>

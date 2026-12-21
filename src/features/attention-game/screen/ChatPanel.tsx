@@ -1,23 +1,24 @@
 import type { ChatMessage } from "../round/engine";
 import { formatClock } from "./formatClock";
 
+/** Лента чата встречи: сообщения участников с именем и временем. */
 export function ChatPanel({ messages }: { messages: readonly ChatMessage[] }) {
+  if (messages.length === 0) {
+    return <p className="p-4 text-sm text-muted-foreground">Пока никто не писал.</p>;
+  }
   return (
-    <section className="rounded-xl border bg-card p-4 shadow-xs">
-      <h2 className="text-lg font-semibold">Чат группы</h2>
-      {messages.length === 0 ? (
-        <p className="mt-2 text-sm text-muted-foreground">Пока никто не писал.</p>
-      ) : (
-        <ul className="mt-3 flex max-h-72 flex-col-reverse gap-2 overflow-y-auto">
-          {[...messages].reverse().map((message, index) => (
-            <li key={index} className="rounded-lg bg-muted px-3 py-2 text-sm">
-              <span className="font-semibold">{message.author}</span>{" "}
-              <span className="text-xs text-muted-foreground">{formatClock(message.atSec)}</span>
-              <p>{message.text}</p>
-            </li>
-          ))}
-        </ul>
-      )}
-    </section>
+    <ul className="flex min-h-0 flex-1 flex-col-reverse gap-3 overflow-y-auto p-4">
+      {[...messages].reverse().map((message, index) => (
+        <li key={index} className="text-sm">
+          <p>
+            <span className="font-semibold">{message.author}</span>{" "}
+            <span className="text-xs text-muted-foreground tabular-nums">
+              {formatClock(message.atSec)}
+            </span>
+          </p>
+          <p className="mt-1 rounded-lg rounded-tl-none bg-muted px-3 py-2">{message.text}</p>
+        </li>
+      ))}
+    </ul>
   );
 }

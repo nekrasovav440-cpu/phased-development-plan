@@ -2,7 +2,6 @@ import { useSyncExternalStore } from "react";
 import { reportSchema, type Report } from "@/features/files/reportSchema";
 
 // Открытый сейчас отчёт (в памяти) и последние реальные попытки (localStorage).
-// Макеты будущих игр сюда не пишут.
 const STORAGE_KEY = "praktikum.attempts";
 const MAX_ATTEMPTS = 10;
 const EMPTY: Report[] = [];

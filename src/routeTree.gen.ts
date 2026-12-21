@@ -13,8 +13,6 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as AdminRouteImport } from './routes/admin'
 import { Route as GameRouteImport } from './routes/game'
 import { Route as ReportRouteImport } from './routes/report'
-import { Route as MockupCandidatesRouteImport } from './routes/mockup.candidates'
-import { Route as MockupPresentationRouteImport } from './routes/mockup.presentation'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -36,32 +34,18 @@ const ReportRoute = ReportRouteImport.update({
   path: '/report',
   getParentRoute: () => rootRouteImport,
 } as any)
-const MockupCandidatesRoute = MockupCandidatesRouteImport.update({
-  id: '/mockup/candidates',
-  path: '/mockup/candidates',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const MockupPresentationRoute = MockupPresentationRouteImport.update({
-  id: '/mockup/presentation',
-  path: '/mockup/presentation',
-  getParentRoute: () => rootRouteImport,
-} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/admin': typeof AdminRoute
   '/game': typeof GameRoute
   '/report': typeof ReportRoute
-  '/mockup/candidates': typeof MockupCandidatesRoute
-  '/mockup/presentation': typeof MockupPresentationRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/admin': typeof AdminRoute
   '/game': typeof GameRoute
   '/report': typeof ReportRoute
-  '/mockup/candidates': typeof MockupCandidatesRoute
-  '/mockup/presentation': typeof MockupPresentationRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -69,34 +53,13 @@ export interface FileRoutesById {
   '/admin': typeof AdminRoute
   '/game': typeof GameRoute
   '/report': typeof ReportRoute
-  '/mockup/candidates': typeof MockupCandidatesRoute
-  '/mockup/presentation': typeof MockupPresentationRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths:
-    | '/'
-    | '/admin'
-    | '/game'
-    | '/report'
-    | '/mockup/candidates'
-    | '/mockup/presentation'
+  fullPaths: '/' | '/admin' | '/game' | '/report'
   fileRoutesByTo: FileRoutesByTo
-  to:
-    | '/'
-    | '/admin'
-    | '/game'
-    | '/report'
-    | '/mockup/candidates'
-    | '/mockup/presentation'
-  id:
-    | '__root__'
-    | '/'
-    | '/admin'
-    | '/game'
-    | '/report'
-    | '/mockup/candidates'
-    | '/mockup/presentation'
+  to: '/' | '/admin' | '/game' | '/report'
+  id: '__root__' | '/' | '/admin' | '/game' | '/report'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -104,8 +67,6 @@ export interface RootRouteChildren {
   AdminRoute: typeof AdminRoute
   GameRoute: typeof GameRoute
   ReportRoute: typeof ReportRoute
-  MockupCandidatesRoute: typeof MockupCandidatesRoute
-  MockupPresentationRoute: typeof MockupPresentationRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -138,20 +99,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ReportRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/mockup/candidates': {
-      id: '/mockup/candidates'
-      path: '/mockup/candidates'
-      fullPath: '/mockup/candidates'
-      preLoaderRoute: typeof MockupCandidatesRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/mockup/presentation': {
-      id: '/mockup/presentation'
-      path: '/mockup/presentation'
-      fullPath: '/mockup/presentation'
-      preLoaderRoute: typeof MockupPresentationRouteImport
-      parentRoute: typeof rootRouteImport
-    }
   }
 }
 
@@ -160,8 +107,6 @@ const rootRouteChildren: RootRouteChildren = {
   AdminRoute: AdminRoute,
   GameRoute: GameRoute,
   ReportRoute: ReportRoute,
-  MockupCandidatesRoute: MockupCandidatesRoute,
-  MockupPresentationRoute: MockupPresentationRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

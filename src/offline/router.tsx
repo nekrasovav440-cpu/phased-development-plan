@@ -9,8 +9,6 @@ import {
 } from "@tanstack/react-router";
 import { GamePage } from "@/features/attention-game/screen/GamePage";
 import { HomePage } from "@/features/home/HomePage";
-import { CandidatesMockup } from "@/features/home/mockups/CandidatesMockup";
-import { PresentationMockup } from "@/features/home/mockups/PresentationMockup";
 import { ReportPage } from "@/features/reports/ReportPage";
 
 // Маршруты автономных файлов: те же экраны, что и в src/routes, но на hash-истории,
@@ -48,8 +46,6 @@ export const offlineRouter = createRouter({
     page("/", HomePage),
     page("/game", GamePage),
     page("/report", ReportPage),
-    page("/mockup/presentation", PresentationMockup),
-    page("/mockup/candidates", CandidatesMockup),
     ...adminRoutes,
   ]),
   history: createHashHistory(),
